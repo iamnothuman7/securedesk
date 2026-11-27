@@ -1,0 +1,60 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 28 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, contenttypes, desk, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying desk.0001_initial... OK
+  Applying sessions.0001_initial...test_anonymous_cannot_access_or_mutate_items (desk.tests.AuthenticationTests.test_anonymous_cannot_access_or_mutate_items) ... ok
+test_inactive_account_cannot_login (desk.tests.AuthenticationTests.test_inactive_account_cannot_login) ... ok
+test_login_rejects_external_next_redirect (desk.tests.AuthenticationTests.test_login_rejects_external_next_redirect) ... ok
+test_login_uses_real_authentication_and_rejects_bad_credentials (desk.tests.AuthenticationTests.test_login_uses_real_authentication_and_rejects_bad_credentials) ... ok
+test_logout_requires_post_and_clears_session (desk.tests.AuthenticationTests.test_logout_requires_post_and_clears_session) ... ok
+test_registration_hashes_password_and_starts_session (desk.tests.AuthenticationTests.test_registration_hashes_password_and_starts_session) ... ok
+test_weak_password_and_duplicate_username_are_rejected (desk.tests.AuthenticationTests.test_weak_password_and_duplicate_username_are_rejected) ... ok
+test_create_rejects_missing_and_invalid_csrf_token (desk.tests.CsrfTests.test_create_rejects_missing_and_invalid_csrf_token) ... ok
+test_login_registration_and_logout_are_csrf_protected (desk.tests.CsrfTests.test_login_registration_and_logout_are_csrf_protected) ... ok
+test_untrusted_origin_is_rejected_even_with_valid_token (desk.tests.CsrfTests.test_untrusted_origin_is_rejected_even_with_valid_token) ... ok
+test_update_and_delete_reject_missing_csrf_without_mutation (desk.tests.CsrfTests.test_update_and_delete_reject_missing_csrf_without_mutation) ... ok
+test_valid_csrf_allows_update_then_delete (desk.tests.CsrfTests.test_valid_csrf_allows_update_then_delete) ... ok
+test_valid_csrf_token_allows_create (desk.tests.CsrfTests.test_valid_csrf_token_allows_create) ... ok
+test_authenticated_response_is_not_cacheable_and_has_security_headers (desk.tests.EscapingAndHeadersTests.test_authenticated_response_is_not_cacheable_and_has_security_headers) ... ok
+test_reflected_search_markup_is_escaped (desk.tests.EscapingAndHeadersTests.test_reflected_search_markup_is_escaped) ... ok
+test_stored_markup_is_escaped_in_detail_list_and_edit (desk.tests.EscapingAndHeadersTests.test_stored_markup_is_escaped_in_detail_list_and_edit) ... ok
+test_create_ignores_forged_owner_and_assigns_session_user (desk.tests.OwnershipAndWorkflowTests.test_create_ignores_forged_owner_and_assigns_session_user) ... ok
+test_dashboard_and_counts_only_include_current_owner (desk.tests.OwnershipAndWorkflowTests.test_dashboard_and_counts_only_include_current_owner) ... ok
+test_delete_get_is_confirmation_only_and_post_deletes_own_item (desk.tests.OwnershipAndWorkflowTests.test_delete_get_is_confirmation_only_and_post_deletes_own_item) ... ok
+test_demo_seed_is_idempotent_and_does_not_create_accounts (desk.tests.OwnershipAndWorkflowTests.test_demo_seed_is_idempotent_and_does_not_create_accounts) ... ok
+test_foreign_detail_edit_and_delete_pages_return_404 (desk.tests.OwnershipAndWorkflowTests.test_foreign_detail_edit_and_delete_pages_return_404) ... ok
+test_foreign_edit_and_delete_posts_cannot_modify_data (desk.tests.OwnershipAndWorkflowTests.test_foreign_edit_and_delete_posts_cannot_modify_data) ... ok
+test_invalid_edit_keeps_previous_values (desk.tests.OwnershipAndWorkflowTests.test_invalid_edit_keeps_previous_values) ... ok
+test_invalid_filter_does_not_expose_unfiltered_data (desk.tests.OwnershipAndWorkflowTests.test_invalid_filter_does_not_expose_unfiltered_data) ... ok
+test_invalid_input_is_rejected_by_server_without_creating_records (desk.tests.OwnershipAndWorkflowTests.test_invalid_input_is_rejected_by_server_without_creating_records) ... ok
+test_pagination_preserves_search_and_uses_only_owned_items (desk.tests.OwnershipAndWorkflowTests.test_pagination_preserves_search_and_uses_only_owned_items) ... ok
+test_search_and_combined_filters_preserve_owner_scope (desk.tests.OwnershipAndWorkflowTests.test_search_and_combined_filters_preserve_owner_scope) ... ok
+test_update_changes_own_item_without_transferring_ownership (desk.tests.OwnershipAndWorkflowTests.test_update_changes_own_item_without_transferring_ownership) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 2.325s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
