@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Atualize a página · SecureDesk{% endblock %}
+{% block content %}<section class="panel error-panel"><p class="eyebrow">SOLICITAÇÃO NÃO CONFIRMADA</p><h1>Vamos tentar novamente.</h1><p class="muted">Não foi possível confirmar o envio deste formulário. Abra a página novamente antes de reenviar.</p><a class="button button-primary" href="{% url 'desk:dashboard' %}">Voltar ao início</a></section>{% endblock %}
