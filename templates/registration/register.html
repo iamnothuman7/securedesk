@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Criar conta · SecureDesk{% endblock %}
+{% block content %}
+<div class="auth-layout auth-register">
+  <section class="auth-intro">
+    <p class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span> COMECE COM O ESSENCIAL</p>
+    <h1>Mais foco.<br> Um dia de<br> <span>cada vez.</span></h1>
+    <p class="auth-description">Seu painel começa vazio. Crie sua primeira entrada e transforme intenções em próximos passos.</p>
+    <div class="intro-note"><span class="note-icon" aria-hidden="true">✓</span><p>As entradas ficam vinculadas à sua conta. Você escolhe o que registrar.</p></div>
+  </section>
+  <section class="auth-card panel">
+    <p class="eyebrow">UM NOVO COMEÇO</p><h2>Crie seu espaço</h2><p class="muted">Escolha um usuário e uma senha própria.</p>
+    <form method="post" class="stack-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+      <button class="button button-primary button-full" type="submit" data-submit-label="Criando…">Criar conta <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Já tem conta? <a href="{% url 'login' %}">Entrar</a></p>
+  </section>
+</div>
+{% endblock %}
