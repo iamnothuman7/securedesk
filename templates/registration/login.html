@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Entrar · SecureDesk{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-intro">
+    <p class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span> MENOS RUÍDO. MAIS CLAREZA.</p>
+    <h1>Um lugar para<br> suas próximas<br> <span>ações.</span></h1>
+    <p class="auth-description">Organize tarefas, acompanhe incidentes e mantenha o que importa à vista.</p>
+    <div class="auth-features"><span>01<span>Priorize com clareza</span></span><span>02<span>Acompanhe o progresso</span></span><span>03<span>Cuide do seu espaço</span></span></div>
+  </section>
+  <section class="auth-card panel">
+    <p class="eyebrow">BEM-VINDO DE VOLTA</p><h2>Entre no seu espaço</h2><p class="muted">Continue de onde parou.</p>
+    <form method="post" class="stack-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button button-primary button-full" type="submit" data-submit-label="Entrando…">Entrar <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Novo por aqui? <a href="{% url 'register' %}">Crie sua conta</a></p>
+  </section>
+</div>
+{% endblock %}
