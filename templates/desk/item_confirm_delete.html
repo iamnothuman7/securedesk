@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Excluir entrada · SecureDesk{% endblock %}
+{% block content %}
+<div class="confirmation-page">
+  <a class="back-link" href="{% url 'desk:item_detail' item.pk %}">← Voltar à entrada</a>
+  <section class="panel confirmation-panel">
+    <span class="delete-symbol" aria-hidden="true">−</span><p class="eyebrow">CONFIRMAR EXCLUSÃO</p><h1>Excluir esta entrada?</h1>
+    <p class="muted">Você está prestes a excluir <strong>{{ item.title }}</strong>. Essa ação não pode ser desfeita pela aplicação.</p>
+    <form method="post" class="confirmation-actions">{% csrf_token %}<a class="button button-secondary" href="{% url 'desk:item_detail' item.pk %}">Manter entrada</a><button type="submit" class="button button-danger" data-submit-label="Excluindo…">Sim, excluir</button></form>
+  </section>
+</div>
+{% endblock %}
