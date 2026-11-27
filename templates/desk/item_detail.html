@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} · SecureDesk{% endblock %}
+{% block content %}
+<div class="detail-page">
+  <a class="back-link" href="{% url 'desk:dashboard' %}">← Voltar à visão geral</a>
+  <article class="panel detail-panel">
+    <div class="detail-heading"><p class="eyebrow">{{ item.get_kind_display }} / #{{ item.pk }}</p><span class="badge status-{{ item.status }}">{{ item.get_status_display }}</span></div>
+    <h1 class="detail-title">{{ item.title }}</h1>
+    <div class="detail-metadata">
+      <div><span>Prioridade</span><strong class="priority priority-{{ item.priority }}">{{ item.get_priority_display }}</strong></div>
+      <div><span>Prazo</span><strong class="{% if item.is_overdue %}overdue{% endif %}">{% if item.due_date %}{{ item.due_date|date:"d/m/Y" }}{% if item.is_overdue %} · Em atraso{% endif %}{% else %}Sem prazo{% endif %}</strong></div>
+      <div><span>Criada em</span><strong>{{ item.created_at|date:"d/m/Y" }}</strong></div>
+    </div>
+    <section class="description-section" aria-labelledby="description-heading"><h2 id="description-heading">Contexto e próximos passos</h2>{% if item.description %}<div class="description-text">{{ item.description }}</div>{% else %}<p class="muted">Ainda não há uma descrição para esta entrada.</p>{% endif %}</section>
+    <div class="detail-bottom"><span class="muted small">Atualizada em {{ item.updated_at|date:"d/m/Y" }} às {{ item.updated_at|date:"H:i T" }}</span><div class="detail-actions"><a class="button button-danger-quiet" href="{% url 'desk:item_delete' item.pk %}">Excluir</a><a class="button button-primary" href="{% url 'desk:item_update' item.pk %}">Editar entrada</a></div></div>
+  </article>
+</div>
+{% endblock %}

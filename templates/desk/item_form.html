@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Editar entrada{% else %}Nova entrada{% endif %} · SecureDesk{% endblock %}
+{% block content %}
+<div class="form-page">
+  <a class="back-link" href="{% if editing %}{% url 'desk:item_detail' item.pk %}{% else %}{% url 'desk:dashboard' %}{% endif %}">← {% if editing %}Voltar à entrada{% else %}Voltar à visão geral{% endif %}</a>
+  <div class="page-heading compact"><div><p class="eyebrow">UM PASSO DE CADA VEZ</p><h1>{% if editing %}Ajuste os detalhes.{% else %}O que vem a seguir?{% endif %}</h1><p class="muted">{% if editing %}Mantenha o contexto e o progresso em dia.{% else %}Dê um nome à próxima ação e defina suas prioridades.{% endif %}</p></div></div>
+  <form method="post" class="panel entry-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% include "includes/field.html" with field=form.title %}
+    <div class="description-field">{% include "includes/field.html" with field=form.description %}<div class="description-help"><span>Texto simples, sem formatação.</span><span id="description-counter">0 / 5000</span></div></div>
+    <div class="form-grid">
+      {% include "includes/field.html" with field=form.kind %}
+      {% include "includes/field.html" with field=form.priority %}
+      {% include "includes/field.html" with field=form.status %}
+      {% include "includes/field.html" with field=form.due_date %}
+    </div>
+    <div class="form-actions"><a class="button button-secondary" href="{% if editing %}{% url 'desk:item_detail' item.pk %}{% else %}{% url 'desk:dashboard' %}{% endif %}">Cancelar</a><button type="submit" class="button button-primary" data-submit-label="Salvando…">{% if editing %}Salvar alterações{% else %}Criar entrada{% endif %}</button></div>
+  </form>
+</div>
+{% endblock %}

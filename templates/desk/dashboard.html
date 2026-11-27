@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Visão geral · SecureDesk{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">SEU ESPAÇO DE TRABALHO</p><h1>Seu dia, em ordem.</h1><p class="muted">Uma visão clara das tarefas e incidentes que estão com você.</p></div>
+  <a class="button button-primary" href="{% url 'desk:item_create' %}"><span class="plus" aria-hidden="true">+</span> Nova entrada</a>
+</div>
+<section class="stats-grid" aria-label="Resumo das suas entradas">
+  <div class="stat-card"><div class="stat-label">Total de entradas<span class="stat-icon blue" aria-hidden="true">▦</span></div><strong>{{ stats.total }}</strong><span class="stat-note">Tudo em um só lugar</span></div>
+  <div class="stat-card"><div class="stat-label">Em aberto<span class="stat-icon slate" aria-hidden="true">○</span></div><strong>{{ stats.open }}</strong><span class="stat-note">Próximos passos</span></div>
+  <div class="stat-card"><div class="stat-label">Em andamento<span class="stat-icon amber" aria-hidden="true">◔</span></div><strong>{{ stats.progress }}</strong><span class="stat-note">Trabalho em movimento</span></div>
+  <div class="stat-card"><div class="stat-label">Concluídas<span class="stat-icon green" aria-hidden="true">✓</span></div><strong>{{ stats.done }}</strong><span class="stat-note">Uma etapa a menos</span></div>
+</section>
+<section class="panel workspace-panel" aria-labelledby="entries-heading">
+  <div class="panel-heading"><div><h2 id="entries-heading">Suas entradas <span class="count-pill">{{ page_obj.paginator.count }}</span></h2><p class="muted small">Organize por prioridade e acompanhe cada etapa.</p></div><span class="workspace-label"><span class="tiny-dot" aria-hidden="true"></span> Espaço pessoal</span></div>
+  <form method="get" class="filters" aria-label="Filtrar entradas">
+    {% for field in filters %}<div class="filter-field filter-{{ field.name }}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endfor %}
+    <div class="filter-actions"><button type="submit" class="button button-secondary">Filtrar</button>{% if has_filters %}<a href="{% url 'desk:dashboard' %}" class="clear-link">Limpar</a>{% endif %}</div>
+  </form>
+  {% if page_obj %}
+  <div class="table-wrap">
+    <table class="items-table">
+      <caption class="visually-hidden">Entradas da sua conta, ordenadas pela atualização mais recente.</caption>
+      <thead><tr><th scope="col">Assunto</th><th scope="col">Prioridade</th><th scope="col">Status</th><th scope="col">Prazo</th><th scope="col" class="updated-cell">Atualizado</th><th scope="col"><span class="visually-hidden">Abrir</span></th></tr></thead>
+      <tbody>
+      {% for item in page_obj %}
+        <tr>
+          <td class="subject-cell"><a class="item-title" href="{% url 'desk:item_detail' item.pk %}">{{ item.title }}</a><span class="item-subtitle"><span class="kind-dot kind-{{ item.kind }}" aria-hidden="true"></span>{{ item.get_kind_display }}<span aria-hidden="true">·</span>#{{ item.pk }}</span></td>
+          <td data-label="Prioridade"><span class="priority priority-{{ item.priority }}">{{ item.get_priority_display }}</span></td>
+          <td data-label="Status"><span class="badge status-{{ item.status }}">{{ item.get_status_display }}</span></td>
+          <td data-label="Prazo" class="{% if item.is_overdue %}overdue{% endif %}">{% if item.due_date %}{{ item.due_date|date:"d/m/Y" }}{% if item.is_overdue %}<span class="overdue-label">Em atraso</span>{% endif %}{% else %}<span class="muted">Sem prazo</span>{% endif %}</td>
+          <td class="updated-cell"><span title="{{ item.updated_at|date:'d/m/Y H:i T' }}">{{ item.updated_at|date:"d/m" }}</span></td>
+          <td class="row-open"><a href="{% url 'desk:item_detail' item.pk %}" class="row-arrow" aria-label="Abrir {{ item.title }}">↗</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.paginator.num_pages > 1 %}<nav class="pagination" aria-label="Paginação"><span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span><div>{% if page_obj.has_previous %}<a class="button button-small button-secondary" href="?{{ querystring }}&amp;page={{ page_obj.previous_page_number }}">← Anterior</a>{% endif %}{% if page_obj.has_next %}<a class="button button-small button-secondary" href="?{{ querystring }}&amp;page={{ page_obj.next_page_number }}">Próxima →</a>{% endif %}</div></nav>{% endif %}
+  {% else %}
+    <div class="empty-state"><span class="empty-symbol" aria-hidden="true">▤</span>{% if has_filters %}<h3>Nenhuma entrada por aqui.</h3><p>Experimente outros termos ou ajuste os filtros.</p><a class="button button-secondary" href="{% url 'desk:dashboard' %}">Limpar filtros</a>{% else %}<h3>Sua próxima ação começa aqui.</h3><p>Adicione uma tarefa ou um incidente para organizar o seu dia.</p><a class="button button-primary" href="{% url 'desk:item_create' %}">Criar primeira entrada</a>{% endif %}</div>
+  {% endif %}
+</section>
+<p class="dashboard-note">Pequenos avanços também contam. Atualize o status conforme você progride.</p>
+{% endblock %}
